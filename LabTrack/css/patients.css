@@ -1,0 +1,499 @@
+/* ========================================
+   LABTRACK - PATIENT MANAGEMENT STYLES
+======================================== */
+
+
+/* ========================================
+   MAIN PAGE
+======================================== */
+
+.ltp-page {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    color: var(--text-primary, #f1f5f9);
+}
+
+
+/* ========================================
+   TOOLBAR
+======================================== */
+
+.ltp-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.ltp-toolbar-copy h2 {
+    font-size: 17px;
+    margin: 0 0 5px;
+}
+
+.ltp-toolbar-copy p {
+    color: var(--text-secondary, #94a3b8);
+    font-size: 12px;
+    margin: 0;
+}
+
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.ltp-primary-btn,
+.ltp-secondary-btn,
+.ltp-action-btn {
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.2s ease;
+}
+
+.ltp-primary-btn {
+    background: #548bff;
+    color: white;
+    padding: 11px 17px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.ltp-primary-btn:hover {
+    background: #3974ed;
+    transform: translateY(-1px);
+}
+
+.ltp-secondary-btn {
+    background: #1b2a43;
+    color: #dbeafe;
+    border: 1px solid #2b3d59;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ltp-secondary-btn:hover {
+    background: #263a59;
+}
+
+
+/* ========================================
+   SUMMARY CARDS
+======================================== */
+
+.ltp-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.ltp-summary-card {
+    background: var(--surface, #111e33);
+    border: 1px solid var(--border-color, #24344d);
+    border-radius: 12px;
+    padding: 17px;
+}
+
+.ltp-summary-card span {
+    display: block;
+    color: var(--text-secondary, #94a3b8);
+    font-size: 11px;
+    margin-bottom: 9px;
+}
+
+.ltp-summary-card strong {
+    display: block;
+    font-size: 23px;
+    font-weight: 750;
+}
+
+
+/* ========================================
+   PANELS
+======================================== */
+
+.ltp-panel {
+    background: var(--surface, #111e33);
+    border: 1px solid var(--border-color, #24344d);
+    border-radius: 13px;
+    overflow: hidden;
+}
+
+.ltp-panel-header {
+    padding: 17px 19px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--border-color, #24344d);
+    flex-wrap: wrap;
+}
+
+.ltp-panel-header h3 {
+    margin: 0;
+    font-size: 14px;
+}
+
+
+/* ========================================
+   SEARCH
+======================================== */
+
+.ltp-search {
+    width: min(100%, 300px);
+    background: #0b172b;
+    color: #f1f5f9;
+    border: 1px solid #2a3c58;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+}
+
+.ltp-search:focus,
+.ltp-form-control:focus {
+    border-color: #548bff;
+    box-shadow: 0 0 0 3px rgba(84, 139, 255, 0.12);
+}
+
+
+/* ========================================
+   PATIENT TABLE
+======================================== */
+
+.ltp-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.ltp-table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.ltp-table th {
+    color: #8fa3bf;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 13px 17px;
+    background: #0e1a2e;
+    white-space: nowrap;
+}
+
+.ltp-table td {
+    padding: 14px 17px;
+    border-top: 1px solid #22324a;
+    font-size: 12px;
+    color: #dce6f5;
+    vertical-align: middle;
+}
+
+.ltp-table tbody tr:hover {
+    background: rgba(84, 139, 255, 0.045);
+}
+
+
+/* ========================================
+   PATIENT INFORMATION
+======================================== */
+
+.ltp-patient-name {
+    font-weight: 700;
+    color: #f1f5f9;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.ltp-patient-sub {
+    color: #8498b3;
+    font-size: 10px;
+}
+
+.ltp-patient-id {
+    color: #78a5ff;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   TABLE ACTIONS
+======================================== */
+
+.ltp-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ltp-action-btn {
+    background: #1c2d47;
+    color: #cbdcf5;
+    border: 1px solid #2b405e;
+    padding: 7px 9px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.ltp-action-btn:hover {
+    background: #2b4264;
+}
+
+.ltp-action-delete {
+    color: #fca5a5;
+}
+
+
+/* ========================================
+   EMPTY STATE
+======================================== */
+
+.ltp-empty {
+    padding: 45px 20px;
+    text-align: center;
+}
+
+.ltp-empty-icon {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.ltp-empty h3 {
+    margin: 0 0 7px;
+    font-size: 14px;
+}
+
+.ltp-empty p {
+    margin: 0;
+    color: #8fa3bf;
+    font-size: 12px;
+}
+
+
+/* ========================================
+   PATIENT FORM
+======================================== */
+
+.ltp-form-panel {
+    padding: 21px;
+}
+
+.ltp-form-heading {
+    margin-bottom: 22px;
+}
+
+.ltp-form-heading h2 {
+    margin: 0 0 6px;
+    font-size: 17px;
+}
+
+.ltp-form-heading p {
+    margin: 0;
+    color: #8fa3bf;
+    font-size: 12px;
+}
+
+.ltp-required {
+    color: #fb7185;
+}
+
+.ltp-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.ltp-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.ltp-field-full {
+    grid-column: 1 / -1;
+}
+
+.ltp-field label {
+    color: #b9c8dc;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.ltp-field label span {
+    color: #fb7185;
+}
+
+.ltp-form-control {
+    width: 100%;
+    box-sizing: border-box;
+    background: #0b172b;
+    color: #f1f5f9;
+    border: 1px solid #2a3c58;
+    border-radius: 8px;
+    padding: 11px 12px;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+}
+
+.ltp-form-control::placeholder {
+    color: #637791;
+}
+
+.ltp-form-control option {
+    background: #111e33;
+}
+
+.ltp-form-note {
+    color: #8498b3;
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+
+/* ========================================
+   FORM ACTIONS
+======================================== */
+
+.ltp-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 23px;
+    padding-top: 18px;
+    border-top: 1px solid #263750;
+}
+
+
+/* ========================================
+   PATIENT DETAILS
+======================================== */
+
+.ltp-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+    padding: 20px;
+}
+
+.ltp-detail-item span {
+    display: block;
+    color: #8fa3bf;
+    font-size: 10px;
+    margin-bottom: 6px;
+}
+
+.ltp-detail-item strong {
+    display: block;
+    color: #e6edf7;
+    font-size: 12px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.ltp-detail-id {
+    color: #78a5ff !important;
+}
+
+.ltp-details-actions {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    padding: 0 20px 20px;
+}
+
+
+/* ========================================
+   NOTIFICATIONS
+======================================== */
+
+.ltp-notification {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 9999;
+    padding: 13px 18px;
+    border-radius: 9px;
+    background: #123c34;
+    color: #b7f7dc;
+    border: 1px solid #23745f;
+    font-size: 12px;
+    font-weight: 650;
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: 0.25s ease;
+}
+
+.ltp-notification-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.ltp-notification.ltp-error {
+    background: #451e2a;
+    color: #fecdd3;
+    border-color: #87394c;
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 700px) {
+
+    .ltp-summary-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .ltp-summary-card {
+        padding: 14px;
+    }
+
+    .ltp-summary-card strong {
+        font-size: 20px;
+    }
+
+    .ltp-panel-header {
+        align-items: stretch;
+    }
+
+    .ltp-search {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .ltp-form-grid,
+    .ltp-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ltp-field-full {
+        grid-column: auto;
+    }
+
+    .ltp-form-panel {
+        padding: 15px;
+    }
+
+    .ltp-toolbar {
+        align-items: stretch;
+    }
+
+    .ltp-toolbar .ltp-primary-btn {
+        width: 100%;
+    }
+
+}

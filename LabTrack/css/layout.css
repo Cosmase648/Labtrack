@@ -1,0 +1,494 @@
+
+/* ============================================
+   LABTRACK — APPLICATION LAYOUT
+============================================ */
+
+.app-container {
+    display: grid;
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    position: sticky;
+    top: 0;
+
+    width: 100%;
+    height: 100vh;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    background: linear-gradient(
+        180deg,
+        #0D1A30 0%,
+        #0A1528 100%
+    );
+
+    border-right: 1px solid var(--border);
+    z-index: 100;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* BRAND */
+
+.brand {
+    min-height: 91px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 20px 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 13px;
+
+    background: linear-gradient(
+        135deg,
+        #477FFF,
+        #29CDBB
+    );
+
+    font-size: 23px;
+    color: white;
+
+    box-shadow: 0 6px 22px rgba(66, 125, 255, 0.23);
+}
+
+.brand h2 {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    color: #F4F7FF;
+}
+
+.brand span {
+    display: block;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.25px;
+    color: #788EAD;
+    margin-top: 2px;
+}
+
+/* SIDEBAR NAVIGATION */
+
+.sidebar-nav {
+    flex: 1;
+    padding: 25px 14px;
+    overflow-y: auto;
+}
+
+.nav-label {
+    padding: 12px 12px 10px;
+    color: #657D9E;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.45px;
+}
+
+.management-label {
+    margin-top: 19px;
+}
+
+.nav-link {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    min-height: 45px;
+    padding: 10px 13px;
+    margin: 4px 0;
+
+    color: #A6B6CC;
+    font-size: 12px;
+    font-weight: 500;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    transition:
+        background 0.22s ease,
+        color 0.22s ease,
+        border-color 0.22s ease,
+        transform 0.22s ease;
+}
+
+.nav-link > span:first-child {
+    width: 21px;
+    flex-shrink: 0;
+    text-align: center;
+    font-size: 17px;
+}
+
+.nav-link .nav-text {
+    min-width: 0;
+}
+
+.nav-link:hover {
+    color: #F0F5FF;
+    background: rgba(255, 255, 255, 0.045);
+    transform: translateX(2px);
+}
+
+.nav-link.active {
+    color: #8BB3FF;
+
+    background: linear-gradient(
+        100deg,
+        rgba(72, 128, 255, 0.19),
+        rgba(72, 128, 255, 0.055)
+    );
+
+    border-color: rgba(94, 146, 255, 0.13);
+    box-shadow: inset 3px 0 #6095FF;
+}
+
+.nav-link.active > span:first-child {
+    color: #75A6FF;
+}
+
+/* SIDEBAR BOTTOM */
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.sidebar-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin: 0 15px 15px;
+    padding: 12px;
+
+    background: rgba(39, 199, 154, 0.055);
+    border: 1px solid rgba(39, 199, 154, 0.13);
+    border-radius: 10px;
+}
+
+.sidebar-status-dot,
+.live-indicator span {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #36D6A0;
+    box-shadow: 0 0 10px rgba(54, 214, 160, 0.5);
+}
+
+.sidebar-status strong,
+.sidebar-status span:not(.sidebar-status-dot) {
+    display: block;
+}
+
+.sidebar-status strong {
+    font-size: 10px;
+    color: #D8F6EB;
+}
+
+.sidebar-status div span {
+    font-size: 9px;
+    color: #789C96;
+    margin-top: 2px;
+}
+
+.sidebar-footer {
+    padding: 17px 23px 20px;
+    border-top: 1px solid var(--border);
+}
+
+.sidebar-footer strong,
+.sidebar-footer span {
+    display: block;
+}
+
+.sidebar-footer strong {
+    font-size: 11px;
+    color: #DAE5F5;
+}
+
+.sidebar-footer span {
+    margin-top: 3px;
+    color: #7287A5;
+    font-size: 10px;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    min-width: 0;
+    min-height: 100vh;
+    width: 100%;
+    margin-left: 0;
+    overflow-x: hidden;
+}
+
+/* TOPBAR */
+
+.topbar {
+    height: 82px;
+    padding: 0 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    background: rgba(10, 21, 40, 0.82);
+    border-bottom: 1px solid var(--border);
+
+    position: sticky;
+    top: 0;
+    z-index: 50;
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.topbar-left,
+.topbar-right {
+    display: flex;
+    align-items: center;
+}
+
+.topbar-left {
+    gap: 15px;
+    min-width: 0;
+}
+
+.topbar-right {
+    gap: 24px;
+}
+
+.page-heading h1 {
+    color: #EDF3FF;
+    font-size: 19px;
+    line-height: 1.35;
+    font-weight: 700;
+    letter-spacing: -0.55px;
+}
+
+.page-heading p {
+    color: #8295B1;
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+/* SYSTEM STATUS */
+
+.topbar-system-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #91B8AE;
+    font-size: 10px;
+    font-weight: 600;
+
+    padding: 7px 11px;
+
+    background: rgba(42, 198, 150, 0.07);
+    border: 1px solid rgba(42, 198, 150, 0.13);
+    border-radius: 20px;
+}
+
+.topbar-system-status span {
+    width: 6px;
+    height: 6px;
+    background: #32D6A1;
+    border-radius: 50%;
+    box-shadow: 0 0 9px rgba(50, 214, 161, 0.65);
+}
+
+/* USER PROFILE */
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-avatar {
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 11px;
+
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+
+    background: linear-gradient(
+        135deg,
+        #477FFF,
+        #315DBA
+    );
+
+    border: 1px solid rgba(125, 166, 255, 0.3);
+}
+
+.user-details strong,
+.user-details span {
+    display: block;
+}
+
+.user-details strong {
+    color: #DCE7F7;
+    font-size: 11px;
+}
+
+.user-details span {
+    color: #8194B0;
+    font-size: 10px;
+    margin-top: 2px;
+}
+
+.profile-chevron {
+    color: #7F92AD;
+    font-size: 16px;
+}
+
+/* MENU BUTTON */
+
+.menu-toggle {
+    display: none;
+
+    color: #EAF1FC;
+    background: transparent;
+    border: 0;
+
+    font-size: 22px;
+    line-height: 1;
+
+    padding: 7px;
+    border-radius: 8px;
+}
+
+.menu-toggle:hover {
+    background: rgba(255, 255, 255, 0.07);
+    color: #78A8FF;
+}
+
+/* PAGE CONTENT */
+
+.page-content {
+    width: 100%;
+    min-width: 0;
+    padding: 30px 34px;
+}
+
+/* MOBILE SIDEBAR BACKDROP */
+
+.sidebar-backdrop {
+    display: none;
+}
+
+/* MODULE PLACEHOLDER */
+
+.module-placeholder {
+    min-height: 420px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle at 50% 35%,
+            rgba(72, 128, 255, 0.11),
+            transparent 45%
+        ),
+        var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+
+    padding: 35px;
+    box-shadow: var(--shadow-sm);
+}
+
+.placeholder-icon {
+    width: 65px;
+    height: 65px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 20px;
+
+    color: #8AB2FF;
+    font-size: 29px;
+
+    background: rgba(84, 139, 255, 0.12);
+    border: 1px solid rgba(84, 139, 255, 0.2);
+
+    margin-bottom: 20px;
+}
+
+.placeholder-eyebrow {
+    color: #729CF0;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.module-placeholder h2 {
+    color: #EAF1FC;
+    font-size: 23px;
+    margin-top: 9px;
+}
+
+.module-placeholder > p {
+    max-width: 400px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+.placeholder-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 22px;
+    padding: 8px 13px;
+
+    border-radius: 20px;
+    background: rgba(242, 183, 93, 0.08);
+    border: 1px solid rgba(242, 183, 93, 0.15);
+
+    color: #D8B477;
+    font-size: 10px;
+}
+
+.placeholder-status span {
+    width: 6px;
+    height: 6px;
+    background: #E8AD4E;
+    border-radius: 50%;
+}

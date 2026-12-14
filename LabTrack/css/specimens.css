@@ -1,0 +1,529 @@
+
+/* ========================================
+   LABTRACK - SPECIMEN MANAGEMENT
+======================================== */
+
+.lts-page {
+    width: 100%;
+    animation: ltsFadeIn 0.3s ease;
+}
+
+@keyframes ltsFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ========================================
+   PAGE HEADER
+======================================== */
+
+.lts-welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.lts-welcome h2 {
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.lts-welcome p {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 5px;
+}
+
+.lts-add-btn {
+    border: none;
+    padding: 11px 17px;
+    border-radius: 8px;
+    background: var(--accent-primary, #6366f1);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.lts-add-btn:hover {
+    opacity: 0.88;
+    transform: translateY(-1px);
+}
+
+
+/* ========================================
+   STATISTICS
+======================================== */
+
+.lts-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.lts-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px;
+    background: var(--bg-card, #171d2b);
+    border: 1px solid var(--border-color, #252d40);
+    border-radius: 12px;
+    min-width: 0;
+}
+
+.lts-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: rgba(99, 102, 241, 0.13);
+    font-size: 19px;
+}
+
+.lts-stat-card p {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-bottom: 7px;
+}
+
+.lts-stat-card h3 {
+    font-size: 23px;
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+
+/* ========================================
+   SPECIMEN TABLE PANEL
+======================================== */
+
+.lts-table-panel,
+.lts-form-panel {
+    background: var(--bg-card, #171d2b);
+    border: 1px solid var(--border-color, #252d40);
+    border-radius: 12px;
+    padding: 22px;
+    min-width: 0;
+}
+
+.lts-table-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.lts-table-heading h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.lts-table-heading p {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 5px;
+}
+
+#lts-search {
+    width: 260px;
+    max-width: 100%;
+    padding: 10px 13px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color, #30394d);
+    background: var(--bg-secondary, #111827);
+    color: var(--text-primary);
+    outline: none;
+    font-size: 12px;
+}
+
+#lts-search:focus {
+    border-color: var(--accent-primary, #6366f1);
+}
+
+
+/* ========================================
+   TABLE
+======================================== */
+
+.lts-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.lts-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.lts-table th {
+    padding: 13px 12px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-secondary);
+    font-weight: 600;
+    background: var(--bg-secondary, #111827);
+    border-bottom: 1px solid var(--border-color, #252d40);
+}
+
+.lts-table td {
+    padding: 15px 12px;
+    font-size: 11px;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-color, #252d40);
+    white-space: nowrap;
+}
+
+.lts-table tbody tr:hover {
+    background: rgba(99, 102, 241, 0.04);
+}
+
+.lts-table td strong {
+    font-weight: 700;
+    color: var(--accent-primary, #818cf8);
+}
+
+.lts-empty {
+    text-align: center;
+    padding: 35px !important;
+    color: var(--text-secondary) !important;
+}
+
+
+/* ========================================
+   STATUS BADGES
+======================================== */
+
+.lts-status {
+    display: inline-flex;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.lts-status.registered {
+    color: #c4b5fd;
+    background: rgba(139, 92, 246, 0.13);
+}
+
+.lts-status.received {
+    color: #93c5fd;
+    background: rgba(59, 130, 246, 0.13);
+}
+
+.lts-status.processing {
+    color: #fcd34d;
+    background: rgba(245, 158, 11, 0.13);
+}
+
+.lts-status.completed {
+    color: #86efac;
+    background: rgba(34, 197, 94, 0.13);
+}
+
+.lts-status.rejected {
+    color: #fca5a5;
+    background: rgba(239, 68, 68, 0.13);
+}
+
+
+/* ========================================
+   TABLE ACTIONS
+======================================== */
+
+.lts-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.lts-actions button {
+    border: none;
+    padding: 6px 9px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.lts-view-btn {
+    color: #93c5fd;
+    background: rgba(59, 130, 246, 0.13);
+}
+
+.lts-edit-btn {
+    color: #fcd34d;
+    background: rgba(245, 158, 11, 0.13);
+}
+
+.lts-delete-btn {
+    color: #fca5a5;
+    background: rgba(239, 68, 68, 0.13);
+}
+
+
+/* ========================================
+   FORM HEADER
+======================================== */
+
+.lts-form-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.lts-form-heading h2 {
+    font-size: 18px;
+    color: var(--text-primary);
+}
+
+.lts-form-heading p {
+    margin-top: 5px;
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.lts-back-btn,
+.lts-cancel-btn {
+    border: 1px solid var(--border-color, #30394d);
+    background: transparent;
+    color: var(--text-secondary);
+    padding: 9px 13px;
+    border-radius: 7px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+
+/* ========================================
+   FORM GRID
+======================================== */
+
+.lts-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.lts-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.lts-field label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.lts-field label span {
+    color: #f87171;
+}
+
+.lts-field input,
+.lts-field select,
+.lts-field textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--border-color, #30394d);
+    border-radius: 7px;
+    outline: none;
+    background: var(--bg-secondary, #111827);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 11px;
+    box-sizing: border-box;
+}
+
+.lts-field input:focus,
+.lts-field select:focus,
+.lts-field textarea:focus {
+    border-color: var(--accent-primary, #6366f1);
+}
+
+.lts-field select option {
+    background: #171d2b;
+    color: #fff;
+}
+
+.lts-full-field {
+    margin-top: 20px;
+}
+
+.lts-field textarea {
+    resize: vertical;
+}
+
+.lts-form-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.lts-save-btn {
+    border: none;
+    background: var(--accent-primary, #6366f1);
+    color: #fff;
+    padding: 10px 17px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+/* ========================================
+   SPECIMEN DETAILS
+======================================== */
+
+.lts-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.lts-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 15px;
+    border: 1px solid var(--border-color, #252d40);
+    background: var(--bg-secondary, #111827);
+    border-radius: 8px;
+    min-width: 0;
+}
+
+.lts-detail-item span {
+    font-size: 10px;
+    color: var(--text-secondary);
+}
+
+.lts-detail-item strong {
+    font-size: 12px;
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   NOTIFICATIONS
+======================================== */
+
+.lts-notification {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 9999;
+    padding: 13px 18px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+    animation: ltsFadeIn 0.25s ease;
+}
+
+.lts-notification.success {
+    background: #166534;
+    color: #dcfce7;
+}
+
+.lts-notification.error {
+    background: #991b1b;
+    color: #fee2e2;
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1000px) {
+
+    .lts-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .lts-welcome,
+    .lts-table-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .lts-table-heading {
+        width: 100%;
+    }
+
+    #lts-search {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .lts-form-grid,
+    .lts-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lts-table-panel,
+    .lts-form-panel {
+        padding: 15px;
+    }
+
+}
+
+
+@media (max-width: 450px) {
+
+    .lts-stat-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lts-stat-card {
+        padding: 15px;
+    }
+
+    .lts-form-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .lts-form-footer {
+        flex-direction: column-reverse;
+    }
+
+    .lts-form-footer button {
+        width: 100%;
+    }
+
+}
